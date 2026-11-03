@@ -92,11 +92,35 @@ app.get('/api/stats', (req, res) => {
   });
 });
 
+// Task 4: ?q= (search), ?from= (date filter) and ?sort= (date or title)
 app.get('/api/events', (req, res) => {
   const q = String(req.query.q ?? '').toLowerCase();
-  const result = events
-    .filter((e) => e.title.toLowerCase().includes(q))
-    .sort((a, b) => a.date.localeCompare(b.date));
+  const from = req.query.from;
+  const sort = req.query.sort ?? 'date';
+
+  // 1. Check the parameters first: a bad parameter is the client's mistake -> 400
+  let fromDate = null;
+  if (from !== undefined) {
+    // "2026-11-01" -> "2026-11-01T00:00": midnight in local time, like the event dates
+    fromDate = new Date(/^\d{4}-\d{2}-\d{2}$/.test(from) ? `${from}T00:00` : String(from));
+    if (Number.isNaN(fromDate.getTime())) {
+      return res.status(400).json({ error: 'from must be a valid date, e.g. 2026-11-01' });
+    }
+  }
+  if (sort !== 'date' && sort !== 'title') {
+    return res.status(400).json({ error: 'sort must be "date" or "title"' });
+  }
+
+  // 2. Filter by title, 3. filter by date, 4. sort what is left
+  let result = events.filter((e) => e.title.toLowerCase().includes(q));
+  if (fromDate) {
+    result = result.filter((e) => new Date(e.date) >= fromDate);
+  }
+  if (sort === 'title') {
+    result.sort((a, b) => a.title.localeCompare(b.title));
+  } else {
+    result.sort((a, b) => a.date.localeCompare(b.date));
+  }
   res.json(result);
 });
 

@@ -94,3 +94,25 @@ POST http://localhost:3000/api/events
 Content-Type: application/json
 
 { "title": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "date": "2025-01-10T18:00", "capacity": 10 }
+
+
+
+### ---------- Task 4: sorting and filtering ----------
+
+### Only events on or after 1 November 2026
+GET http://localhost:3000/api/events?from=2026-11-01
+
+### Sorted by title
+GET http://localhost:3000/api/events?sort=title
+
+### Search + sort together
+GET http://localhost:3000/api/events?q=night&sort=title
+
+### All three together
+GET http://localhost:3000/api/events?q=a&from=2026-10-20&sort=title
+
+### Invalid date in from -> 400
+GET http://localhost:3000/api/events?from=yesterday
+
+### Invalid sort -> 400
+GET http://localhost:3000/api/events?sort=price
