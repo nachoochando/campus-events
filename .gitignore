@@ -1,5 +1,5 @@
-   node_modules/
-   dist/
-   .angular/
-   *.db
-   .env
+node_modules/
+dist/
+.angular/
+*.db
+.env
