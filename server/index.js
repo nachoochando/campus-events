@@ -1,6 +1,18 @@
 import express from 'express';
 
 const app = express();
+
+// Task 5: request logger. Prints one line per request, after the response is sent.
+function requestLogger(req, res, next) {
+  const start = Date.now();
+  res.on('finish', () => {
+    const ms = Date.now() - start;
+    console.log(`${req.method} ${req.originalUrl} ${res.statusCode} ${ms}ms`);
+  });
+  next();
+}
+
+app.use(requestLogger);
 app.use(express.json());
 
 let events = [
