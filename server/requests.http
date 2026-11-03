@@ -39,12 +39,58 @@ Content-Type: application/json
 }
 
 ### Delete event 4
-DELETE http://localhost:3000/api/events/4
+DELETE http://localhost:3000/api/events/4 
 
 ### Delete an event that does not exist (Task 1 question) -> 404
 DELETE http://localhost:3000/api/events/999
+
+
+
+
 
 ### ---------- Task 2: statistics ----------
 
 ### Statistics
 GET http://localhost:3000/api/stats
+
+
+
+
+
+### ---------- Task 3: stricter validation ----------
+
+### Task 3: date in the past -> 400
+POST http://localhost:3000/api/events
+Content-Type: application/json
+
+{ "title": "Old party", "date": "2025-01-10T18:00", "capacity": 10 }
+
+### Task 3: title with 121 characters -> 400
+POST http://localhost:3000/api/events
+Content-Type: application/json
+
+{ "title": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "date": "2026-12-10T18:00", "capacity": 10 }
+
+### Task 3: location with 101 characters -> 400
+POST http://localhost:3000/api/events
+Content-Type: application/json
+
+{ "title": "Long location", "date": "2026-12-10T18:00", "capacity": 10, "location": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" }
+
+### Task 3: description with 1001 characters -> 400
+POST http://localhost:3000/api/events
+Content-Type: application/json
+
+{ "title": "Long description", "date": "2026-12-10T18:00", "capacity": 10, "description": "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc" }
+
+### Task 3: title with exactly 120 characters (limit) -> 201
+POST http://localhost:3000/api/events
+Content-Type: application/json
+
+{ "title": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "date": "2026-12-10T18:00", "capacity": 10 }
+
+### Task 3: two rules broken (past date + 200-character title) -> 400
+POST http://localhost:3000/api/events
+Content-Type: application/json
+
+{ "title": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "date": "2025-01-10T18:00", "capacity": 10 }
