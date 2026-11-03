@@ -43,3 +43,8 @@ DELETE http://localhost:3000/api/events/4
 
 ### Delete an event that does not exist (Task 1 question) -> 404
 DELETE http://localhost:3000/api/events/999
+
+### ---------- Task 2: statistics ----------
+
+### Statistics
+GET http://localhost:3000/api/stats

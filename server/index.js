@@ -55,6 +55,27 @@ function toEvent(id, body) {
   };
 }
 
+// Task 2: statistics about all events
+app.get('/api/stats', (req, res) => {
+  const now = new Date();
+  const totalCapacity = events.reduce((sum, e) => sum + e.capacity, 0);
+
+  // One pass over the list: keep the earliest event that is still in the future
+  let next = null;
+  for (const e of events) {
+    const date = new Date(e.date);
+    if (date > now && (next === null || date < new Date(next.date))) {
+      next = e;
+    }
+  }
+
+  res.json({
+    count: events.length,
+    totalCapacity,
+    nextEvent: next ? { id: next.id, title: next.title, date: next.date } : null,
+  });
+});
+
 app.get('/api/events', (req, res) => {
   const q = String(req.query.q ?? '').toLowerCase();
   const result = events
