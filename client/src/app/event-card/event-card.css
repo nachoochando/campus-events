@@ -4,6 +4,13 @@
   border-radius: 8px;
   background: white;
 }
+.card.favourite {
+  border: 2px solid #e0a800;
+  background: #fffbea;
+}
+.star {
+  color: #e0a800;
+}
 .date {
   margin: 0;
   color: #0a4a96;
@@ -18,4 +25,7 @@ h2 {
   margin: 0;
   color: #666;
   font-size: 0.875rem;
+}
+button {
+  margin-top: 0.75rem;
 }

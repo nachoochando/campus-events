@@ -71,6 +71,8 @@ export class EventList {
 
   search = signal('');
 
+    favourites = signal<number[]>([]);
+
   visibleEvents = computed(() => {
     const q = this.search().toLowerCase();
     return this.events().filter((e) => e.title.toLowerCase().includes(q));
@@ -86,9 +88,15 @@ export class EventList {
     return this.visibleEvents().filter((e) => new Date(e.date).getTime() < now);
   });
 
-  lastInterest = signal<string | null>(null);
+    favouriteCount = computed(() => this.favourites().length);
 
-  onInterested(event: CampusEvent) {
-    this.lastInterest.set(event.title);
+  isFavourite(id: number) {
+    return this.favourites().includes(id);
+  }
+
+  toggleFavourite(id: number) {
+    this.favourites.update((ids) =>
+      ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id],
+    );
   }
 }

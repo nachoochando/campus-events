@@ -7,15 +7,17 @@
 
 <p class="count">{{ visibleEvents().length }} of {{ events().length }} events</p>
 
-@if (lastInterest(); as title) {
-  <p class="note">You are interested in: {{ title }}</p>
-}
+<p class="note">★ {{ favouriteCount() }} {{ favouriteCount() === 1 ? 'favourite' : 'favourites' }}</p>
 
 <section>
   <h2>Upcoming</h2>
   <div class="grid">
     @for (event of upcomingEvents(); track event.id) {
-      <app-event-card [event]="event" (interested)="onInterested($event)" />
+      <app-event-card
+        [event]="event"
+        [favourite]="isFavourite(event.id)"
+        (favouriteToggled)="toggleFavourite($event)"
+      />
     } @empty {
       <p>No upcoming events match your search.</p>
     }
@@ -27,7 +29,11 @@
     <h2>Past</h2>
     <div class="grid">
       @for (event of pastEvents(); track event.id) {
-        <app-event-card [event]="event" (interested)="onInterested($event)" />
+        <app-event-card
+          [event]="event"
+          [favourite]="isFavourite(event.id)"
+          (favouriteToggled)="toggleFavourite($event)"
+        />
       }
     </div>
   </section>
