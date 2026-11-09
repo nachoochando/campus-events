@@ -11,6 +11,11 @@ input {
   padding: 0.5rem 0.75rem;
   background: #edf2f9;
 }
+section h2 {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1.125rem;
+  color: #0a4a96;
+}
 .grid {
   display: grid;
   gap: 1rem;

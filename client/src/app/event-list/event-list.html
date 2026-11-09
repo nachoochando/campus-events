@@ -11,10 +11,24 @@
   <p class="note">You are interested in: {{ title }}</p>
 }
 
-<div class="grid">
-  @for (event of visibleEvents(); track event.id) {
-    <app-event-card [event]="event" (interested)="onInterested($event)" />
-  } @empty {
-    <p>No events match your search.</p>
-  }
-</div>
+<section>
+  <h2>Upcoming</h2>
+  <div class="grid">
+    @for (event of upcomingEvents(); track event.id) {
+      <app-event-card [event]="event" (interested)="onInterested($event)" />
+    } @empty {
+      <p>No upcoming events match your search.</p>
+    }
+  </div>
+</section>
+
+@if (pastEvents().length > 0) {
+  <section>
+    <h2>Past</h2>
+    <div class="grid">
+      @for (event of pastEvents(); track event.id) {
+        <app-event-card [event]="event" (interested)="onInterested($event)" />
+      }
+    </div>
+  </section>
+}
