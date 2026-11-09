@@ -4,14 +4,14 @@ Campus Events is a web app where students can browse university events, sign up 
 
 ## How to run
 
-### Server (Node.js + Express)
+### Server (Express API)
 ```
 cd server
 npm install
 npm run dev
 ```
 The API runs on http://localhost:3000 (for example http://localhost:3000/api/events).
-`server/requests.http` contains example requests for every endpoint (VS Code REST Client extension).
+`server/requests.http` has example requests for the REST Client extension.
 
 ### Client (Angular)
 ```
@@ -20,3 +20,8 @@ npm install
 ng serve
 ```
 The app runs on http://localhost:4200
+
+## Labs
+- Lab 1: Node.js hello server and a new Angular app
+- Lab 2: REST API for events with Express (CRUD, statistics, validation, sorting, logger)
+- Lab 3: Angular components and signals (event list with search, upcoming/past sections, favourites, sorting and a summary)
