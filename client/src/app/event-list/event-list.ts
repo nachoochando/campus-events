@@ -71,11 +71,18 @@ export class EventList {
 
   search = signal('');
 
+    sortBy = signal<'date' | 'title'>('date');
+
     favourites = signal<number[]>([]);
 
-  visibleEvents = computed(() => {
+    visibleEvents = computed(() => {
     const q = this.search().toLowerCase();
-    return this.events().filter((e) => e.title.toLowerCase().includes(q));
+    const filtered = this.events().filter((e) => e.title.toLowerCase().includes(q));
+
+    if (this.sortBy() === 'title') {
+      return [...filtered].sort((a, b) => a.title.localeCompare(b.title));
+    }
+    return [...filtered].sort((a, b) => a.date.localeCompare(b.date));
   });
 
     upcomingEvents = computed(() => {
@@ -98,5 +105,9 @@ export class EventList {
     this.favourites.update((ids) =>
       ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id],
     );
+  }
+
+    onSortChange(value: string) {
+    this.sortBy.set(value === 'title' ? 'title' : 'date');
   }
 }

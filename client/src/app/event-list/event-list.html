@@ -1,9 +1,16 @@
-<input
-  type="search"
-  placeholder="Search events…"
-  [value]="search()"
-  (input)="search.set($any($event.target).value)"
-/>
+<div class="toolbar">
+  <input
+    type="search"
+    placeholder="Search events…"
+    [value]="search()"
+    (input)="search.set($any($event.target).value)"
+  />
+
+  <select [value]="sortBy()" (change)="onSortChange($any($event.target).value)">
+    <option value="date">By date</option>
+    <option value="title">By title</option>
+  </select>
+</div>
 
 <p class="count">{{ visibleEvents().length }} of {{ events().length }} events</p>
 
