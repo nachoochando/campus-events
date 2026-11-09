@@ -1,0 +1,19 @@
+<div class="summary">
+  <div class="box">
+    <span class="number">{{ eventCount() }}</span>
+    <span class="label">{{ eventCount() === 1 ? 'event' : 'events' }}</span>
+  </div>
+  <div class="box">
+    <span class="number">{{ totalCapacity() }}</span>
+    <span class="label">places in total</span>
+  </div>
+  <div class="box next">
+    <span class="label">Next event</span>
+    @if (nextEvent(); as next) {
+      <span class="title">{{ next.title }}</span>
+      <span class="label">{{ next.date | date: 'EEE d MMM, HH:mm' }}</span>
+    } @else {
+      <span class="title">No upcoming events</span>
+    }
+  </div>
+</div>

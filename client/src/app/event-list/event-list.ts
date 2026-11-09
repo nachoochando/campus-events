@@ -1,9 +1,10 @@
 import { Component, computed, signal } from '@angular/core';
 import { CampusEvent } from '../campus-event';
 import { EventCard } from '../event-card/event-card';
+import { EventSummary } from '../event-summary/event-summary';
 
 @Component({
-  imports: [EventCard],
+    imports: [EventCard, EventSummary],
   selector: 'app-event-list',
   styleUrl: './event-list.css',
   templateUrl: './event-list.html',
