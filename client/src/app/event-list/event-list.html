@@ -1,5 +1,3 @@
-<app-event-summary [events]="visibleEvents()" />
-
 <div class="toolbar">
   <input
     type="search"
@@ -14,36 +12,44 @@
   </select>
 </div>
 
-<p class="count">{{ visibleEvents().length }} of {{ events().length }} events</p>
+@if (loading()) {
+  <p>Loading events…</p>
+} @else if (error()) {
+  <p class="error">{{ error() }}</p>
+} @else {
+  <app-event-summary [events]="visibleEvents()" />
 
-<p class="note">★ {{ favouriteCount() }} {{ favouriteCount() === 1 ? 'favourite' : 'favourites' }}</p>
+  <p class="count">{{ visibleEvents().length }} of {{ events().length }} events</p>
 
-<section>
-  <h2>Upcoming</h2>
-  <div class="grid">
-    @for (event of upcomingEvents(); track event.id) {
-      <app-event-card
-        [event]="event"
-        [favourite]="isFavourite(event.id)"
-        (favouriteToggled)="toggleFavourite($event)"
-      />
-    } @empty {
-      <p>No upcoming events match your search.</p>
-    }
-  </div>
-</section>
+  <p class="note">★ {{ favouriteCount() }} {{ favouriteCount() === 1 ? 'favourite' : 'favourites' }}</p>
 
-@if (pastEvents().length > 0) {
   <section>
-    <h2>Past</h2>
+    <h2>Upcoming</h2>
     <div class="grid">
-      @for (event of pastEvents(); track event.id) {
+      @for (event of upcomingEvents(); track event.id) {
         <app-event-card
           [event]="event"
           [favourite]="isFavourite(event.id)"
           (favouriteToggled)="toggleFavourite($event)"
         />
+      } @empty {
+        <p>No upcoming events match your search.</p>
       }
     </div>
   </section>
+
+  @if (pastEvents().length > 0) {
+    <section>
+      <h2>Past</h2>
+      <div class="grid">
+        @for (event of pastEvents(); track event.id) {
+          <app-event-card
+            [event]="event"
+            [favourite]="isFavourite(event.id)"
+            (favouriteToggled)="toggleFavourite($event)"
+          />
+        }
+      </div>
+    </section>
+  }
 }

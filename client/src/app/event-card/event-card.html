@@ -4,12 +4,9 @@
     @if (favourite()) {
       <span class="star">★</span>
     }
-    {{ event().title }}
+    <a [routerLink]="['/events', event().id]">{{ event().title }}</a>
   </h2>
   <p class="meta">{{ event().location }} · {{ event().capacity }} places</p>
-  @if (event().description) {
-    <p>{{ event().description }}</p>
-  }
   <button type="button" (click)="favouriteToggled.emit(event().id)">
     {{ favourite() ? 'Remove from favourites' : 'Add to favourites' }}
   </button>

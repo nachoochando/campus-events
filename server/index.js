@@ -1,7 +1,8 @@
 import express from 'express';
+import cors from 'cors';
 
 const app = express();
-
+app.use(cors({ origin: 'http://localhost:4200' }));
 // Task 5: request logger. Prints one line per request, after the response is sent.
 function requestLogger(req, res, next) {
   const start = Date.now();
@@ -40,8 +41,43 @@ let events = [
     location: 'Student club',
     capacity: 30,
   },
+
+    {
+    id: 4,
+    title: 'Erasmus orientation day',
+    description: 'Campus tour, student cards and everything you need for your first week.',
+    date: '2026-10-01T10:00',
+    location: 'Aula, building B',
+    capacity: 200,
+  },
+  {
+    id: 5,
+    title: 'Pierogi workshop',
+    description: 'Learn to make Polish dumplings and eat what you cook.',
+    date: '2026-12-02T17:00',
+    location: 'Student kitchen, dorm 3',
+    capacity: 20,
+  },
+  {
+    id: 6,
+    title: 'Trip to the Wieliczka Salt Mine',
+    description: 'Bus leaves from the main gate. Bring your student card for the discount.',
+    date: '2026-12-13T08:30',
+    location: 'Main gate',
+    capacity: 50,
+  },
+  {
+    id: 7,
+    title: 'Christmas market walk',
+    description: '',
+    date: '2026-12-18T16:00',
+    location: 'Main Square (Rynek)',
+    capacity: 25,
+  },
+
+
 ];
-let nextId = 4;
+let nextId = 8;
 
 // Task 3: stricter validation. Returns the first problem found, or null.
 function validateEvent(body) {
