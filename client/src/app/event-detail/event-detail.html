@@ -5,6 +5,12 @@
   <p class="meta">{{ e.date | date: 'EEEE d MMMM y, HH:mm' }} · {{ e.location }}</p>
   <p>{{ e.description }}</p>
   <p class="meta">Capacity: {{ e.capacity }} people</p>
+} @else if (notFound()) {
+  <div class="box">
+    <h1>Event not found</h1>
+    <p>Sorry, there is no event with number {{ id() }}. Maybe it was deleted or the link is wrong.</p>
+    <a routerLink="/">See all events</a>
+  </div>
 } @else if (error()) {
   <p class="error">{{ error() }}</p>
 } @else {
