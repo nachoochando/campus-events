@@ -1,4 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { toObservable } from '@angular/core/rxjs-interop';
+import { catchError, debounceTime, distinctUntilChanged, of, switchMap } from 'rxjs';
 import { CampusEvent } from '../campus-event';
 import { EventApi } from '../event-api';
 import { EventCard } from '../event-card/event-card';
@@ -42,26 +44,26 @@ export class EventList {
   favouriteCount = computed(() => this.favourites().length);
 
   constructor() {
-    this.loadEvents('');
-  }
-
-  onSearch(text: string) {
-    this.search.set(text);
-    this.loadEvents(text);
-  }
-
-  private loadEvents(text: string) {
-    this.api.getAll(text).subscribe({
-      next: (events) => {
-        this.events.set(events);
-        this.error.set(null);
+    toObservable(this.search)
+      .pipe(
+        debounceTime(300),
+        distinctUntilChanged(),
+        switchMap((text) =>
+          this.api.getAll(text).pipe(
+            // If the request fails I return null, so the stream does not die
+            catchError(() => of(null)),
+          ),
+        ),
+      )
+      .subscribe((events) => {
+        if (events === null) {
+          this.error.set('Could not load events. Is the server running?');
+        } else {
+          this.events.set(events);
+          this.error.set(null);
+        }
         this.loading.set(false);
-      },
-      error: () => {
-        this.error.set('Could not load events. Is the server running?');
-        this.loading.set(false);
-      },
-    });
+      });
   }
 
   isFavourite(id: number) {

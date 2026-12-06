@@ -3,7 +3,7 @@
     type="search"
     placeholder="Search events…"
     [value]="search()"
-    (input)="onSearch($any($event.target).value)"
+        (input)="search.set($any($event.target).value)"
   />
 
   <select [value]="sortBy()" (change)="onSortChange($any($event.target).value)">
