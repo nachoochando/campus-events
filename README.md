@@ -3,7 +3,7 @@
 Campus Events is a web app where students can browse university events, sign up for them and organise their own.
 
 ## How to run
-
+Start the server first and then the client, in two terminals. The client loads the events from the API.
 ### Server (Express API)
 ```
 cd server
@@ -25,3 +25,4 @@ The app runs on http://localhost:4200
 - Lab 1: Node.js hello server and a new Angular app
 - Lab 2: REST API for events with Express (CRUD, statistics, validation, sorting, logger)
 - Lab 3: Angular components and signals (event list with search, upcoming/past sections, favourites, sorting and a summary)
+- Lab 4: Angular talks to the API (HttpClient, CORS, router with a details page and a 404 page, search on the server, statistics, debounced search)
