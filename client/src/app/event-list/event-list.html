@@ -3,7 +3,7 @@
     type="search"
     placeholder="Search events…"
     [value]="search()"
-    (input)="search.set($any($event.target).value)"
+    (input)="onSearch($any($event.target).value)"
   />
 
   <select [value]="sortBy()" (change)="onSortChange($any($event.target).value)">
@@ -19,7 +19,12 @@
 } @else {
   <app-event-summary [events]="visibleEvents()" />
 
-  <p class="count">{{ visibleEvents().length }} of {{ events().length }} events</p>
+  <p class="count">
+    {{ events().length }} {{ events().length === 1 ? 'event' : 'events' }}
+    @if (search()) {
+      found for "{{ search() }}"
+    }
+  </p>
 
   <p class="note">★ {{ favouriteCount() }} {{ favouriteCount() === 1 ? 'favourite' : 'favourites' }}</p>
 

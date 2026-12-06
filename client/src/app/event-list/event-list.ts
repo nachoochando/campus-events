@@ -20,14 +20,13 @@ export class EventList {
   sortBy = signal<'date' | 'title'>('date');
   favourites = signal<number[]>([]);
 
+  // The server already filters by the search text, here I only sort
   visibleEvents = computed(() => {
-    const q = this.search().toLowerCase();
-    const filtered = this.events().filter((e) => e.title.toLowerCase().includes(q));
-
+    const list = [...this.events()];
     if (this.sortBy() === 'title') {
-      return [...filtered].sort((a, b) => a.title.localeCompare(b.title));
+      return list.sort((a, b) => a.title.localeCompare(b.title));
     }
-    return [...filtered].sort((a, b) => a.date.localeCompare(b.date));
+    return list.sort((a, b) => a.date.localeCompare(b.date));
   });
 
   upcomingEvents = computed(() => {
@@ -43,9 +42,19 @@ export class EventList {
   favouriteCount = computed(() => this.favourites().length);
 
   constructor() {
-    this.api.getAll().subscribe({
+    this.loadEvents('');
+  }
+
+  onSearch(text: string) {
+    this.search.set(text);
+    this.loadEvents(text);
+  }
+
+  private loadEvents(text: string) {
+    this.api.getAll(text).subscribe({
       next: (events) => {
         this.events.set(events);
+        this.error.set(null);
         this.loading.set(false);
       },
       error: () => {

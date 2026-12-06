@@ -11,8 +11,10 @@ const API_URL = 'http://localhost:3000/api';
 export class EventApi {
   private http = inject(HttpClient);
 
-  getAll(): Observable<CampusEvent[]> {
-    return this.http.get<CampusEvent[]>(`${API_URL}/events`);
+    getAll(search = ''): Observable<CampusEvent[]> {
+    return this.http.get<CampusEvent[]>(`${API_URL}/events`, {
+      params: { q: search },
+    });
   }
 
   getOne(id: number): Observable<CampusEvent> {
