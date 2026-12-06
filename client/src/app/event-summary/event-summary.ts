@@ -1,25 +1,25 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { CampusEvent } from '../campus-event';
+import { RouterLink } from '@angular/router';
+import { EventApi } from '../event-api';
+import { EventStats } from '../event-stats';
 
 @Component({
-  imports: [DatePipe],
+  imports: [DatePipe, RouterLink],
   selector: 'app-event-summary',
   styleUrl: './event-summary.css',
   templateUrl: './event-summary.html',
 })
 export class EventSummary {
-  events = input.required<CampusEvent[]>();
+  private api = inject(EventApi);
 
-  eventCount = computed(() => this.events().length);
+  stats = signal<EventStats | null>(null);
+  error = signal(false);
 
-  totalCapacity = computed(() => this.events().reduce((sum, e) => sum + e.capacity, 0));
-
-  nextEvent = computed(() => {
-    const now = Date.now();
-    const upcoming = this.events()
-      .filter((e) => new Date(e.date).getTime() >= now)
-      .sort((a, b) => a.date.localeCompare(b.date));
-    return upcoming[0] ?? null;
-  });
+  constructor() {
+    this.api.getStats().subscribe({
+      next: (stats) => this.stats.set(stats),
+      error: () => this.error.set(true),
+    });
+  }
 }

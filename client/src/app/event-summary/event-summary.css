@@ -28,3 +28,9 @@
 .title {
   font-weight: 600;
 }
+a.title {
+  color: #0a4a96;
+}
+.error {
+  color: #b00020;
+}

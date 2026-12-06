@@ -17,8 +17,7 @@
 } @else if (error()) {
   <p class="error">{{ error() }}</p>
 } @else {
-  <app-event-summary [events]="visibleEvents()" />
-
+<app-event-summary />
   <p class="count">
     {{ events().length }} {{ events().length === 1 ? 'event' : 'events' }}
     @if (search()) {

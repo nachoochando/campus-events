@@ -1,19 +1,23 @@
-<div class="summary">
-  <div class="box">
-    <span class="number">{{ eventCount() }}</span>
-    <span class="label">{{ eventCount() === 1 ? 'event' : 'events' }}</span>
+@if (stats(); as s) {
+  <div class="summary">
+    <div class="box">
+      <span class="number">{{ s.count }}</span>
+      <span class="label">{{ s.count === 1 ? 'event' : 'events' }}</span>
+    </div>
+    <div class="box">
+      <span class="number">{{ s.totalCapacity }}</span>
+      <span class="label">places in total</span>
+    </div>
+    <div class="box next">
+      <span class="label">Next event</span>
+      @if (s.nextEvent; as next) {
+        <a class="title" [routerLink]="['/events', next.id]">{{ next.title }}</a>
+        <span class="label">{{ next.date | date: 'EEE d MMM, HH:mm' }}</span>
+      } @else {
+        <span class="title">No upcoming events</span>
+      }
+    </div>
   </div>
-  <div class="box">
-    <span class="number">{{ totalCapacity() }}</span>
-    <span class="label">places in total</span>
-  </div>
-  <div class="box next">
-    <span class="label">Next event</span>
-    @if (nextEvent(); as next) {
-      <span class="title">{{ next.title }}</span>
-      <span class="label">{{ next.date | date: 'EEE d MMM, HH:mm' }}</span>
-    } @else {
-      <span class="title">No upcoming events</span>
-    }
-  </div>
-</div>
+} @else if (error()) {
+  <p class="error">Could not load the statistics.</p>
+}
