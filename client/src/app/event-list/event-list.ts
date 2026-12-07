@@ -1,13 +1,14 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { catchError, debounceTime, distinctUntilChanged, of, switchMap } from 'rxjs';
+import { RouterLink } from '@angular/router';
 import { CampusEvent } from '../campus-event';
 import { EventApi } from '../event-api';
 import { EventCard } from '../event-card/event-card';
 import { EventSummary } from '../event-summary/event-summary';
 
 @Component({
-  imports: [EventCard, EventSummary],
+  imports: [EventCard, EventSummary, RouterLink],
   selector: 'app-event-list',
   styleUrl: './event-list.css',
   templateUrl: './event-list.html',
