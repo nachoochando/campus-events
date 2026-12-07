@@ -2,6 +2,7 @@ import { Component, OnInit, inject, input, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { EventApi } from '../event-api';
+import { futureDate } from '../future-date.validator';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
@@ -23,7 +24,10 @@ export class EventForm implements OnInit {
       validators: [Validators.required, Validators.minLength(3)],
     }),
     description: new FormControl('', { nonNullable: true }),
-    date: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    date: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, futureDate],
+    }),
     location: new FormControl('', { nonNullable: true }),
     capacity: new FormControl(20, {
       nonNullable: true,
