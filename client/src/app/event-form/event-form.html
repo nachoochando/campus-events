@@ -1,5 +1,8 @@
 <a routerLink="/">← All events</a>
 <h1>{{ id() ? 'Edit event' : 'New event' }}</h1>
+@if (copiedTitle(); as original) {
+  <p class="hint">This is a copy of "{{ original }}". Pick a new date and save it as a new event.</p>
+}
 
 <form [formGroup]="form" (ngSubmit)="save()">
   <label>
@@ -14,6 +17,12 @@
     Description
     <textarea formControlName="description" rows="4"></textarea>
   </label>
+  <p class="counter" [class.over]="descriptionLength() > descriptionMax">
+    {{ descriptionLength() }} / {{ descriptionMax }}
+  </p>
+  @if (form.controls.description.hasError('maxlength')) {
+    <p class="field-error">The description can have at most {{ descriptionMax }} characters.</p>
+  }
 
   <label>
     Date and time

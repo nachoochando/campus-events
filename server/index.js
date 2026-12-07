@@ -102,8 +102,8 @@ function validateEvent(body) {
   if (body.location !== undefined && (typeof body.location !== 'string' || body.location.length > 100)) {
     return 'location must be a text of at most 100 characters';
   }
-  if (body.description !== undefined && (typeof body.description !== 'string' || body.description.length > 1000)) {
-    return 'description must be a text of at most 1000 characters';
+    if (body.description !== undefined && (typeof body.description !== 'string' || body.description.length > 500)) {
+    return 'description must be a text of at most 500 characters';
   }
   return null;
 }
