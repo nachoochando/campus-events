@@ -2,6 +2,11 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+  align-items: center;
+}
+.new {
+  margin-left: auto;
+  font-weight: 600;
 }
 input {
   flex: 1;
