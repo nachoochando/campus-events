@@ -26,3 +26,4 @@ The app runs on http://localhost:4200
 - Lab 2: REST API for events with Express (CRUD, statistics, validation, sorting, logger)
 - Lab 3: Angular components and signals (event list with search, upcoming/past sections, favourites, sorting and a summary)
 - Lab 4: Angular talks to the API (HttpClient, CORS, router with a details page and a 404 page, search on the server, statistics, debounced search)
+- Lab 5: Reactive forms to create, edit, duplicate and delete events (custom future-date validator, unsaved-changes guard, description counter)
